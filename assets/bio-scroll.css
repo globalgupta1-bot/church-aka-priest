@@ -1,0 +1,55 @@
+/* The sticky ivory edge meets the biography card as its top enters the viewport. */
+@supports (height: 100dvh) and (overflow: clip) and (clip-path: inset(0)) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-scroll-origin] #about .about__splash {
+      --bio-runway: 155svh;
+      --bio-frame: 100dvh;
+      --bio-fold: clamp(0, calc((var(--bio-progress, 0) - .20) * 1.25), 1);
+      --bio-sheet-lift: 58%;
+      isolation: isolate;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: start center;
+      block-size: var(--bio-runway);
+      padding-block: 0;
+    }
+
+    html[data-scroll-origin] #about .about__splash > .monogram--about,
+    html[data-scroll-origin] #about .about__splash::after {
+      grid-area: 1 / 1;
+      position: sticky;
+      inset-block-start: 0;
+      block-size: var(--bio-frame);
+      pointer-events: none;
+    }
+
+    html[data-scroll-origin] #about .about__splash > .monogram--about {
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      font-size: min(clamp(12rem, 43vw, 41rem), 90dvh);
+      animation: none;
+      transform: translateY(calc(var(--bio-fold) * -11dvh)) skewX(-8deg) scale(calc(1 - var(--bio-fold) * .44));
+      opacity: calc(1 - var(--bio-fold) * .84);
+    }
+
+    html[data-scroll-origin] #about .about__splash > .monogram--about::after {
+      inset-block-start: calc(50% - .04em);
+    }
+
+    html[data-scroll-origin] #about .about__splash::after {
+      content: "";
+      z-index: 2;
+      inline-size: min(calc(100% - var(--edge) * 2), 104rem);
+      background: var(--paper);
+      clip-path: inset(calc(92% - var(--bio-fold) * var(--bio-sheet-lift)) calc((1 - var(--bio-fold)) * 50%) 0);
+    }
+
+    @media (max-width: 42rem) {
+      html[data-scroll-origin] #about .about__splash {
+        --bio-runway: 140svh;
+        --bio-sheet-lift: 49%;
+      }
+    }
+  }
+}

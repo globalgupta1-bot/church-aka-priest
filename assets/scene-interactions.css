@@ -1,0 +1,256 @@
+/* The buttons and content stay in normal flow outside the record stage. */
+.vinyl__pin { display: contents; }
+.vinyl__sleeve { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-scroll-origin] .hero {
+    --hero-departure: var(--scroll-leave, 0);
+  }
+  html[data-scroll-origin] .hero__image {
+    transform: translateY(calc(var(--hero-departure) * 6dvh)) scale(calc(1 + var(--hero-departure) * .10));
+  }
+  html[data-scroll-origin] .hero__body {
+    translate: 0 calc(var(--hero-departure) * -7dvh);
+    opacity: calc(1 - var(--hero-departure) * .60);
+  }
+  html[data-scroll-origin] .hero__body:focus-within { translate: none; opacity: 1; }
+
+  html[data-scroll-origin] .vinyl {
+    --record-screen: 100dvh;
+    --record-runway: clamp(29rem, 91svh, 55rem);
+    --disc-shift: clamp(3rem, 14vw, 13rem);
+    --disc-size: min(69vw, 69svh, 45rem);
+    display: block;
+    overflow: visible;
+    min-block-size: 0;
+    padding-block: 0;
+  }
+  html[data-scroll-origin] .vinyl__pin {
+    position: sticky;
+    inset-block-start: 0;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    inline-size: 100%;
+    block-size: var(--record-screen);
+    overflow: clip;
+    isolation: isolate;
+  }
+  html[data-scroll-origin] .vinyl::after {
+    display: block;
+    content: "";
+    block-size: var(--record-runway);
+  }
+  html[data-scroll-origin] .vinyl__pin::before {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(#170d10, #2b1515bf 17%, transparent 66%);
+    opacity: calc(1 - var(--vinyl-arrival, 1));
+  }
+  html[data-scroll-origin] .vinyl__record {
+    grid-area: 1 / 1;
+    inline-size: var(--disc-size);
+    translate: calc(var(--disc-seat, 0) * var(--disc-shift) * -1) calc(var(--record-exit, 0) * -7dvh);
+    scale: calc(2.28 - var(--disc-pull, 0) * 1.26 - var(--disc-seat, 0) * .20);
+  }
+  html[data-scroll-origin] .vinyl__disc {
+    transform: rotate(calc(-16deg + var(--disc-pull, 0) * 137deg + var(--disc-seat, 0) * 66deg));
+  }
+  html[data-scroll-origin] .vinyl__type { font-size: clamp(2.55rem, min(9.6vw, 15svh), 10.8rem); }
+  html[data-scroll-origin] .vinyl__mark { z-index: 3; }
+  html[data-scroll-origin] .vinyl__cue { z-index: 3; }
+  html[data-scroll-origin] .vinyl__sleeve {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    grid-area: 1 / 1;
+    justify-self: center;
+    align-self: center;
+    align-items: end;
+    inline-size: min(64vw, 60svh, 39rem);
+    aspect-ratio: 1;
+    overflow: hidden;
+    pointer-events: none;
+    background: #191417;
+    color: var(--paper);
+    border: 1px solid #e2ae8180;
+    box-shadow: 0 1.6rem 3rem #39190fa0;
+    opacity: calc(var(--sleeve-in, 0) * (1 - var(--record-exit, 0) * .16));
+    translate: calc((1 - var(--sleeve-in, 0)) * 65vw + min(7vw, 6rem)) calc(var(--record-exit, 0) * -7dvh);
+    rotate: calc((1 - var(--sleeve-in, 0)) * 14deg - 2deg);
+    scale: calc(.87 + var(--sleeve-in, 0) * .13);
+  }
+  .vinyl__sleeve img, .vinyl__sleeve::before {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .vinyl__sleeve img { object-fit: cover; }
+  .vinyl__sleeve::before { content: ""; z-index: 1; background: linear-gradient(163deg, #1310160d 40%, #1a1018d9); }
+  .vinyl__sleeve span {
+    position: relative;
+    z-index: 2;
+    margin: .11em .13em;
+    font: 900 clamp(4.4rem, 10vw, 10.5rem)/.7 var(--display);
+    text-transform: uppercase;
+  }
+
+  html[data-scroll-origin] .scroll-type {
+    --type-left: calc(1 - var(--scroll-enter, 1));
+    display: block;
+    translate: 0 calc(var(--type-left) * .30em);
+    clip-path: inset(-.25em -.2em calc(var(--type-left) * 77% - .24em));
+    opacity: calc(1 - var(--type-left) * .58);
+  }
+  html[data-scroll-origin] .track-list > li {
+    --remaining: calc(1 - var(--scroll-enter, 1));
+  }
+  html[data-scroll-origin] .track-list > li:is(:focus-within, :has([aria-current="true"])) { --remaining: 0; }
+  html[data-scroll-origin] .track-list :is(.track__title, .track__meta, .track__number) {
+    translate: 0 calc(var(--remaining) * 1.9rem);
+    opacity: calc(1 - var(--remaining) * .62);
+  }
+  html[data-scroll-origin] .track-list .track__rail {
+    translate: calc(var(--remaining) * -1.15rem) 0;
+    opacity: calc(1 - var(--remaining) * .53);
+  }
+  html[data-scroll-origin] .extras .extra-card__visual {
+    translate: 0 calc((1 - var(--scroll-enter, 1)) * var(--card-rise, 3.1rem));
+    scale: calc(.91 + var(--scroll-enter, 1) * .09);
+    opacity: calc(.34 + var(--scroll-enter, 1) * .66);
+  }
+  html[data-scroll-origin] .extras .extra-card:nth-child(even) { --card-rise: 5.1rem; }
+  html[data-scroll-origin] .extras .extra-card__visual img {
+    transform: translateY(calc((.5 - var(--scroll-pass, .5)) * 10%)) scale(1.11);
+  }
+  html[data-scroll-origin] .platforms :is(.platform-icon, a > span) {
+    translate: 0 calc((1 - var(--scroll-enter, 1)) * 1.7rem);
+    opacity: calc(.4 + var(--scroll-enter, 1) * .6);
+  }
+  html[data-scroll-origin] .platforms li:nth-child(even) .platform-icon {
+    translate: 0 calc((1 - var(--scroll-enter, 1)) * 2.1rem - (var(--scroll-pass, .5) - .5) * 1rem);
+  }
+  html[data-scroll-origin] .tape > span {
+    animation: none;
+    transform: translateX(calc(var(--scroll-pass, 0) * clamp(-17rem, -17vw, -4.5rem)));
+  }
+  html[data-scroll-origin] .tape--footer > span {
+    transform: translateX(calc((1 - var(--scroll-pass, 1)) * clamp(-14rem, -13vw, -4rem)));
+  }
+  html[data-scroll-origin] .dark-field {
+    background-position: 0 calc(var(--scroll-pass, 0) * -5rem), 0 calc(var(--scroll-pass, 0) * 4rem);
+  }
+  html[data-scroll-origin] .live > :is(p, a) {
+    translate: 0 calc((1 - var(--scroll-enter, 1)) * 1.5rem);
+    opacity: calc(.4 + var(--scroll-enter, 1) * .6);
+  }
+  html[data-scroll-origin] .live #live-title { position: relative; }
+  html[data-scroll-origin] .live #live-title::after {
+    position: absolute;
+    inset: auto 0 calc(-.38 * clamp(1.8rem, 5vw, 4.8rem));
+    block-size: 1px;
+    background: currentColor;
+    content: "";
+    opacity: .35;
+    transform: scaleX(clamp(0, calc(var(--scroll-pass, 0) * 1.68 - .08), 1));
+    pointer-events: none;
+  }
+  html[data-scroll-origin] .release-fan {
+    translate: 0 calc((1 - var(--scroll-enter, 1)) * clamp(2.1rem, 9vw, 6.75rem));
+    scale: calc(.71 + var(--scroll-enter, 1) * .29);
+    opacity: calc(.19 + var(--scroll-enter, 1) * .81);
+  }
+  html[data-scroll-origin] .release-stage:is(:focus-within, .is-dragging *) .release-fan {
+    translate: none;
+    scale: none;
+    opacity: 1;
+  }
+  html[data-scroll-origin] .release-stage .release-vinyl {
+    filter: brightness(calc(.87 + var(--scroll-pass, .5) * .24));
+  }
+  html[data-scroll-origin] .archive-item__image {
+    clip-path: inset(-1.5rem -.2rem calc((1 - var(--scroll-enter, 1)) * 77% - 1.5rem));
+  }
+  html[data-scroll-origin] .archive-item__image img {
+    object-position: calc(46% + var(--scroll-pass, .5) * 16%);
+  }
+  html[data-scroll-origin] .archive-item__copy {
+    translate: 0 calc((1 - var(--scroll-enter, 1)) * 2.7rem);
+    opacity: calc(.38 + var(--scroll-enter, 1) * .62);
+  }
+  html[data-scroll-origin] .about__bio > p {
+    translate: 0 calc((1 - var(--scroll-enter, 1)) * 1.8rem);
+    opacity: calc(.35 + var(--scroll-enter, 1) * .65);
+  }
+  html[data-scroll-origin] .gallery__rail img {
+    clip-path: inset(0 0 calc((1 - var(--scroll-enter, 1)) * 86%));
+  }
+  html[data-scroll-origin] .gallery__rail li:nth-child(even) img {
+    clip-path: inset(0 0 calc((1 - var(--scroll-enter, 1)) * 63%) 0);
+  }
+  html[data-scroll-origin] .footer__emblem {
+    background-position-y: calc(22% + var(--scroll-pass, .38) * 56%);
+    clip-path: inset(-.2em -.2em calc((1 - var(--scroll-enter, 1)) * 57% - .2em));
+  }
+  html[data-scroll-origin] .footer__grid nav {
+    --side: -1;
+    translate: calc((1 - var(--scroll-enter, 1)) * var(--side) * 1.65rem) 0;
+    opacity: calc(.36 + var(--scroll-enter, 1) * .64);
+  }
+  html[data-scroll-origin] .footer__grid nav:last-child { --side: 1; }
+  html[data-scroll-origin] .footer__content > .stamp {
+    translate: 0 calc((1 - var(--scroll-enter, 1)) * 1.5rem);
+    opacity: calc(.48 + var(--scroll-enter, 1) * .52);
+  }
+
+  html[data-scroll-origin] :is(.platforms, .archive-item, .live, .gallery, .footer__content, .footer__grid):focus-within {
+    --scroll-enter: 1 !important;
+  }
+
+  @media (max-width: 42rem) {
+    html[data-scroll-origin] .hero__image {
+      transform: translateY(calc(var(--hero-departure) * 3.5dvh)) scale(calc(1 + var(--hero-departure) * .07));
+    }
+    html[data-scroll-origin] .footer__grid nav {
+      translate: calc((1 - var(--scroll-enter, 1)) * var(--side) * .7rem) 0;
+    }
+    html[data-scroll-origin] .vinyl {
+      --record-runway: clamp(19rem, 64svh, 36rem);
+      --disc-shift: 11vw;
+      --disc-size: min(78vw, 67svh);
+    }
+    html[data-scroll-origin] .vinyl__sleeve {
+      inline-size: min(68vw, 56svh);
+      translate: calc((1 - var(--sleeve-in, 0)) * 65vw + 7vw) calc(var(--record-exit, 0) * -7dvh);
+    }
+    html[data-scroll-origin] .vinyl__cue { inset-block-end: max(4.4rem, env(safe-area-inset-bottom)); }
+  }
+}
+
+@media (forced-colors: active) {
+  html[data-scroll-origin] .footer__emblem { clip-path: none; }
+}
+
+/* Only the background dots respond to the pointer, behind the existing content. */
+@supports (mask-image: radial-gradient(black, transparent)) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .dark-field::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, #ffd6c4 .82px, transparent 1.3px) 0 0 / 11px 11px;
+      mask-image: radial-gradient(ellipse 14rem 11rem at var(--dots-x, 50%) var(--dots-y, 0px), #000 0%, #000a 38%, transparent 100%);
+      opacity: 0;
+      transition: opacity .38s ease;
+    }
+    .dark-field.has-field-pointer::before { opacity: .57; }
+  }
+}
+
+.track-list > li { position: relative; }

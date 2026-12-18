@@ -1,0 +1,20 @@
+.photo-viewer [data-photo-image] {
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-rail] { cursor: grab; }
+  [data-rail] a { cursor: pointer; }
+  [data-rail].is-dragging, [data-rail].is-dragging a { cursor: grabbing; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-viewer [data-photo-image] {
+    transform: translateX(var(--portrait-swipe, 0px));
+    transition: transform .22s var(--ease);
+  }
+
+  .photo-viewer.is-swiping [data-photo-image] {
+    transition: none;
+  }
+}

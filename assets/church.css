@@ -1,0 +1,757 @@
+:root {
+  --ink: #181417;
+  --black: #100c0e;
+  --paper: #f2e6d8;
+  --orange: #ef965f;
+  --rust: #b45c34;
+  --edge: clamp(1.1rem, 4vw, 5rem);
+  color-scheme: dark;
+}
+
+.route-alias {
+  display: block;
+  block-size: 0;
+}
+
+.church-home .masthead {
+  grid-template-columns: 1fr 1fr;
+}
+
+.church-home .monogram {
+  padding-inline-end: .04em;
+  letter-spacing: -.017em;
+}
+
+.church-home .hero {
+  background: #360b0b;
+}
+
+.hero picture {
+  position: absolute;
+  inset: 0;
+}
+
+.church-home .hero__image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-position: 50% 19%;
+}
+
+.church-home .hero__veil {
+  background:
+    linear-gradient(90deg, #14070be0, #22090c97 23%, #22090c38 43%, transparent 60%),
+    linear-gradient(180deg, #19090d78, transparent 19%, transparent 73%, #14070bdb);
+}
+
+.church-home .hero__body {
+  align-items: end;
+  padding-block: 4.75rem clamp(5.55rem, 11vh, 9rem);
+}
+
+.church-home .hero__role {
+  color: #f8c7aa;
+  letter-spacing: .18em;
+}
+
+.church-home .hero__title {
+  font-size: clamp(6rem, min(17vw, 31vh), 20rem);
+  margin-block-end: clamp(.95rem, 3.3vh, 2.5rem);
+}
+
+.church-home .hero__copy {
+  max-inline-size: 100%;
+}
+
+.church-home .hero__foot {
+  color: var(--paper);
+  padding-inline-end: 4.2rem;
+}
+
+.church-home .audio-launch {
+  text-decoration: none;
+}
+
+.church-home.hero-visible .audio-launch {
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-inline-end: max(var(--edge), env(safe-area-inset-right));
+}
+
+.church-home .orange-field {
+  background: #b96237;
+  background-image:
+    radial-gradient(ellipse at 50% 16%, #df884c80, transparent 54%),
+    radial-gradient(ellipse at 72% 64%, #e48b5c69, transparent 57%);
+}
+
+.church-home .vinyl {
+  scroll-margin-block-start: 0;
+  background: radial-gradient(ellipse at center, #f49a4a82, #ba5b3030 64%, #80352136);
+}
+
+.vinyl__cue.shell {
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: end;
+}
+
+.vinyl__mark > span,
+.vinyl__cue.shell > :is(span, a) {
+  padding: .27rem .55rem;
+  background: #241213e8;
+  color: #fff1dd;
+}
+
+.vinyl__cue.shell > span {
+  text-align: start;
+}
+
+.church-home .vinyl__cue.shell {
+  padding-inline-end: 4rem;
+}
+
+.vinyl__cue.shell > a {
+  text-decoration: none;
+}
+
+.vinyl__cue.shell > a:hover {
+  text-decoration: underline;
+}
+
+.church-home .vinyl__type {
+  font-size: clamp(2.35rem, 8.7vw, 8.6rem);
+  transform: none;
+}
+
+.church-home .vinyl__label-top {
+  inset-block-start: 9%;
+}
+
+.church-home .vinyl__label-bottom {
+  inset-block-end: 10%;
+}
+
+.church-home .vinyl__sleeve::before {
+  background: linear-gradient(180deg, transparent 20%, #280b103a 55%, #17080bfa 100%);
+}
+
+.church-home .vinyl__sleeve img {
+  object-position: 50% 20%;
+}
+
+.church-home .vinyl__sleeve > span {
+  font-size: clamp(3.7rem, 9.8vw, 9.9rem);
+  margin: .18em .18em .2em;
+  color: #f8e4c7;
+}
+
+.church-home .tracks__body {
+  display: block;
+  margin-block-start: clamp(2.5rem, 6.3vw, 6.5rem);
+}
+
+.church-home .tracks > .stamp {
+  display: flex;
+  inline-size: fit-content;
+  margin-inline: auto;
+}
+
+.track__title small {
+  display: block;
+  padding-block-start: .4rem;
+  font: 700 .85rem/1.15 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.church-home .track {
+  min-block-size: 6rem;
+}
+
+.church-home .extras {
+  --title-size: clamp(4.2rem, 28.5vw, 29rem);
+  padding-block-start: clamp(3rem, 7vw, 7rem);
+}
+
+.church-home .extra-card__visual {
+  inline-size: 100%;
+  border-color: #3d1c12a0;
+}
+
+.church-home .extra-card__visual::before {
+  background: none;
+}
+
+.church-home .extra-card__visual img {
+  object-position: 50% 36%;
+}
+
+.church-home .platforms {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.platform-icon--apple, .platform-icon--spotify, .platform-icon--youtube, .platform-icon--sona {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.platform-icon--apple {
+  display: grid;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: .53rem;
+}
+
+.platform-icon--apple::before {
+  content: "♪";
+  font: 700 1.55rem/1 var(--body);
+}
+
+.platform-icon--spotify {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #e8a06d;
+}
+
+.platform-icon--spotify::before {
+  inline-size: 1.35rem;
+  block-size: .3rem;
+  border-block-start: 2px solid currentColor;
+  border-radius: 50%;
+  content: "";
+  transform: rotate(9deg) translateY(-.22rem);
+  box-shadow: 0 .29rem 0 -.03rem currentColor, 0 .52rem 0 -.08rem currentColor;
+}
+
+.platform-icon--youtube {
+  display: grid;
+  place-items: center;
+  block-size: 1.45rem;
+  border-radius: .43rem;
+  background: var(--ink);
+}
+
+.platform-icon--youtube::before {
+  content: "";
+  border-block: .3rem solid transparent;
+  border-inline-start: .53rem solid #e8a06d;
+}
+
+.platform-icon--sona {
+  display: grid;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.platform-icon--sona::before {
+  content: "S";
+  font: 700 1.23rem/1 var(--body);
+}
+
+.studio-feature {
+  padding-block: clamp(2.4rem, 7vw, 7rem) clamp(1rem, 2vw, 2.1rem);
+}
+
+.studio-feature__stage {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-block-size: clamp(27rem, 52vw, 55rem);
+  overflow: clip;
+  background: #141718;
+  color: var(--paper);
+}
+
+.studio-feature__stage > img {
+  position: absolute;
+  inset: 0;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.studio-feature__stage::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(0deg, #0d0b0bea, #0d0b0bb4 21%, transparent 63%);
+  pointer-events: none;
+}
+
+.studio-feature__copy {
+  z-index: 2;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 24%);
+  align-items: end;
+  gap: clamp(1.3rem, 4vw, 4rem);
+  padding: clamp(1.3rem, 4.5vw, 4.6rem);
+}
+
+.studio-feature__copy .eyebrow {
+  margin-block-end: .8rem;
+  color: #f2b894;
+}
+
+.studio-feature__copy .display-title {
+  --title-size: clamp(4.2rem, 14vw, 14rem);
+  text-align: start;
+  line-height: .81;
+}
+
+.studio-feature__copy > div:last-child > p {
+  max-inline-size: 24ch;
+  margin-block-end: .95rem;
+}
+
+.church-home .live {
+  --title-size: clamp(6.2rem, 46vw, 42rem);
+}
+
+.church-home .releases {
+  --title-size: clamp(4.7rem, 26vw, 27rem);
+}
+
+.church-home .release-cover a::after {
+  background: none;
+}
+
+.release-actions {
+  display: grid;
+  justify-items: end;
+  justify-self: end;
+  gap: .55rem;
+}
+
+.store-badge {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 2.75rem;
+}
+
+.store-badge img {
+  inline-size: auto;
+  block-size: 2.4rem;
+}
+
+.church-home .extra-card .store-badge {
+  margin-block-start: .75rem;
+}
+
+.church-home .release-meta__title h3 {
+  font-size: clamp(2.7rem, 5.25vw, 5.4rem);
+}
+
+.church-home .archive {
+  --title-size: clamp(5rem, 30vw, 30rem);
+}
+
+.church-home .archive-item__copy h3 a {
+  text-decoration: none;
+}
+
+.church-home .archive-item__copy h3 a:hover,
+.church-home .archive-item__copy h3 a:focus-visible {
+  text-decoration: underline;
+}
+
+.church-home .about__intro h2 {
+  --title-size: clamp(5.6rem, 13vw, 13.5rem);
+  line-height: .81;
+}
+
+.church-home .footer__emblem {
+  background: #d58456 url("posters/sanctuary.webp") 50% 35% / cover no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  font-size: clamp(8.5rem, 32vw, 27rem);
+  letter-spacing: -.035em;
+}
+
+.media-dialog {
+  inline-size: min(100% - 2rem, 60rem);
+  max-inline-size: 100%;
+  max-block-size: calc(100dvh - 1.5rem);
+  padding: clamp(.9rem, 2vw, 1.35rem);
+  border: 1px solid #b28b78;
+  background: #20171b;
+  color: var(--paper);
+  box-shadow: 0 1.25rem 6rem #060205cc;
+}
+
+.media-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: .9rem;
+}
+
+.media-dialog__head h2 {
+  font: 700 1.2rem/1.2 var(--body);
+}
+
+.media-dialog iframe {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  max-block-size: 71dvh;
+  background: #0e0d0e;
+  border: 0;
+}
+
+.media-dialog__foot {
+  display: flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: end;
+  margin-block-start: .85rem;
+}
+
+.church-home .footer__base {
+  padding-inline-end: 4.2rem;
+}
+
+.church-home .audio-dock {
+  padding: 1rem;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  background: #22171b;
+}
+
+.audio-dock audio {
+  display: block;
+  inline-size: 100%;
+  block-size: 3rem;
+}
+
+.audio-dock__head .eyebrow {
+  color: #efb695;
+  margin-block-end: .17rem;
+}
+
+.audio-dock__status {
+  margin-block-start: .65rem;
+  color: #ffcdad;
+}
+
+.audio-dock__foot a img {
+  inline-size: auto;
+  block-size: 2.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-scroll-origin] .church-home::before {
+    position: fixed;
+    z-index: 12;
+    inset: 0 0 auto;
+    block-size: 2px;
+    background: #ef965f;
+    content: "";
+    pointer-events: none;
+    transform: scaleX(var(--scroll-progress, 0));
+    transform-origin: left;
+  }
+
+  html[data-scroll-origin] .church-home .vinyl {
+    --record-runway: clamp(27rem, 94svh, 60rem);
+    --disc-size: min(74vw, 72svh, 48rem);
+  }
+
+  html[data-scroll-origin] .church-home .vinyl__record {
+    translate: 0 calc(var(--disc-seat, 0) * -6.5dvh - var(--record-exit, 0) * 5dvh);
+    scale: calc(3.03 - var(--disc-pull, 0) * 1.96 - var(--disc-seat, 0) * .09);
+  }
+
+  html[data-scroll-origin] .church-home .vinyl__sleeve {
+    inline-size: min(69vw, 68svh, 44rem);
+    translate: 0 calc((1 - var(--sleeve-in, 0)) * 91dvh + 2dvh - var(--record-exit, 0) * 4dvh);
+    rotate: 0deg;
+    scale: 1;
+    opacity: clamp(0, calc(var(--sleeve-in, 0) * 8), 1);
+  }
+
+  html[data-scroll-origin] .church-home .studio-feature__stage {
+    clip-path: inset(calc((1 - var(--scroll-enter, 1)) * 18%) 0 0);
+  }
+
+  html[data-scroll-origin] .church-home .studio-feature__stage img {
+    transform: translateY(calc((var(--scroll-pass, .5) - .5) * 8%)) scale(1.08);
+  }
+
+  html[data-scroll-origin] .studio-feature__stage .studio-feature__copy {
+    translate: 0 calc((1 - var(--scroll-enter, 1)) * 1.5rem);
+    opacity: calc(.4 + var(--scroll-enter, 1) * .6);
+  }
+
+  html[data-scroll-origin] .studio-feature__stage:focus-within {
+    --scroll-enter: 1 !important;
+  }
+}
+
+@media (max-width: 48rem) {
+  .church-home .studio-feature__copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .church-home .studio-feature__copy .display-title {
+    --title-size: clamp(5rem, 18vw, 10rem);
+  }
+}
+
+@media (max-width: 42rem) {
+  .church-home .hero {
+    min-block-size: min(39rem, 100svh);
+  }
+
+  .church-home .hero__image {
+    object-position: 50% 32%;
+  }
+
+  .church-home .hero__veil {
+    background: linear-gradient(180deg, #1e0c1282 0%, transparent 20%, transparent 32%, #20080d22 45%, #190509b9 77%, #13060aef 100%);
+  }
+
+  .church-home .hero__body {
+    padding-block: 3.9rem 4.65rem;
+  }
+
+  .church-home .hero__title {
+    font-size: clamp(5.55rem, min(25vw, 22vh), 12rem);
+  }
+
+  .church-home .hero__foot {
+    gap: .4rem;
+    letter-spacing: .07em;
+    padding-inline-end: 3rem;
+  }
+
+  .church-home.hero-visible .audio-launch {
+    inline-size: 2.65rem;
+    inset-block-end: .55rem;
+  }
+
+  .church-home .track-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+
+  .church-home .track__title {
+    font-size: clamp(2.65rem, 10vw, 4.5rem);
+  }
+
+  .church-home .track__meta span:first-child {
+    display: block;
+  }
+
+  .church-home .studio-feature__stage {
+    min-block-size: min(36rem, 72svh);
+  }
+
+  .church-home .studio-feature__stage > img {
+    object-position: 49% 44%;
+  }
+
+  .church-home .platforms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: stretch;
+  }
+
+  .church-home .platforms a {
+    font-size: .84rem;
+  }
+
+  .church-home .extras__rail {
+    grid-auto-columns: 74vw;
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+  }
+
+  .church-home .releases {
+    --title-size: clamp(3.85rem, 25vw, 11rem);
+  }
+
+  .release-actions {
+    grid-column: 1 / -1;
+    justify-items: center;
+    justify-self: center;
+  }
+
+  .church-home .archive {
+    --title-size: clamp(4.65rem, 28vw, 12rem);
+  }
+
+  .church-home .about__intro h2 {
+    --title-size: clamp(6.5rem, 24vw, 11rem);
+  }
+
+  .church-home .footer__emblem {
+    font-size: clamp(9.5rem, 56vw, 17rem);
+  }
+}
+
+@media (max-width: 42rem) and (prefers-reduced-motion: no-preference) {
+  html[data-scroll-origin] .church-home .vinyl {
+    --disc-size: min(77vw, 58svh);
+    --record-runway: clamp(20rem, 67svh, 37rem);
+  }
+
+  html[data-scroll-origin] .church-home .vinyl__sleeve {
+    inline-size: min(75vw, 56svh);
+  }
+
+  html[data-scroll-origin] .church-home .vinyl__cue {
+    inset-block-end: max(1.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (orientation: landscape) and (max-height: 35rem) {
+  .church-home .hero {
+    min-block-size: 0;
+  }
+
+  .church-home .hero__image {
+    object-position: 50% 14%;
+  }
+
+  .church-home .hero__body {
+    align-items: center;
+    padding-block: 3.7rem 3.35rem;
+  }
+
+  .church-home .hero__role {
+    margin-block-end: .55rem;
+    font-size: .78rem;
+  }
+
+  .church-home .hero__title {
+    font-size: clamp(4.4rem, 23svh, 8rem);
+    margin-block-end: .8rem;
+  }
+
+  .church-home .hero__foot {
+    padding-block: .2rem .36rem;
+  }
+
+  .church-home.hero-visible .audio-launch {
+    inset-block-end: .42rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .church-home .footer__emblem {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* Keep every release link reachable when the interactive deck is unavailable. */
+html:not(.enhanced) .release-fan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.65rem, 2.4vw, 2rem);
+  inline-size: min(100% - var(--edge) * 2, 65rem);
+  block-size: auto;
+  margin-inline: auto;
+  perspective: none;
+}
+
+html:not(.enhanced) .release-cover {
+  position: relative;
+  inset: auto;
+  inline-size: 100%;
+  transform: none;
+  filter: none;
+}
+
+html:not(.enhanced) :is(.release-vinyl, .release-drag, .release-meta) {
+  display: none;
+}
+
+@media (max-width: 42rem) {
+  html:not(.enhanced) .release-fan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+html:not(.enhanced) .church-home .audio-launch {
+  display: none;
+}
+
+.church-home .masthead {
+  inset-block-start: env(safe-area-inset-top);
+}
+
+.church-home .hero__foot {
+  inset-block-end: env(safe-area-inset-bottom);
+}
+
+@media (orientation: portrait) and (max-width: 42rem) {
+  .church-home .hero__body {
+    padding-block-end: calc(4.65rem + env(safe-area-inset-bottom));
+  }
+
+  .church-home.hero-visible .audio-launch {
+    inset-block-end: calc(.55rem + env(safe-area-inset-bottom));
+  }
+}
+:root {
+  --ink: #0c1114;
+  --black: #080b0d;
+  --paper: #f2ede2;
+  --orange: #ddb477;
+  --rust: #96632d;
+}
+.church-home .hero { background: #0b1419; }
+.church-home .hero__image { object-position: 58% 48%; }
+.church-home .hero__veil {
+  background: linear-gradient(90deg, #080d11ee 1%, #081016b3 29%, #11192444 51%, transparent 67%),
+    linear-gradient(0deg, #080a0cae, transparent 24%);
+}
+.church-home .hero__role { color: #e9c798; }
+.church-home .orange-field {
+  color: #edf3ed;
+  background: radial-gradient(ellipse at 50% 0, #37605f 0, #1d3839 33%, #102629 77%, #101c20 100%);
+}
+.church-home .vinyl {
+  background: radial-gradient(ellipse at center, #7e653c99, #18383942 60%, #0f1c21a0);
+}
+.church-home .tracks__intro, .poster-description { color: #e2ece5; }
+.church-home .track {
+  color: var(--paper);
+  border-block-start-color: #deece34c;
+}
+.church-home .track__meta { color: #cad9d1; }
+.church-home .wave { opacity: .72; filter: sepia(.45) brightness(2.9); }
+.church-home .track:focus-visible { outline-color: #f1c880; }
+.church-home .platform-icon--spotify { background: var(--paper); color: #21413d; }
+.church-home .platform-icon--youtube { background: var(--paper); }
+.church-home .platform-icon--youtube::before { border-inline-start-color: #223d3d; }
+.church-home .platforms { border-color: #f5e6cc59; }
+.church-home .platforms li + li { border-color: #f5e6cc32; }
+.poster-description { text-align: center; margin-block: 1.5rem 2.2rem; }
+.church-home .extra-card__visual { aspect-ratio: 2 / 3; max-inline-size: 24rem; margin-inline:auto; }
+.church-home .extra-card__visual img { object-position: center; }
+html[data-scroll-origin] .church-home .extras .extra-card__visual img { transform: none; }
+.church-home .gallery__rail img { aspect-ratio: 2 / 3; }
+.church-home .archive-item__image img { object-position: center 43%; }
+.church-home .footer__emblem { background-image: url("posters/sanctuary.webp"); }
+.church-home .media-dialog[data-platform="Spotify"] { max-inline-size: 36rem; }
+.church-home .media-dialog[data-platform="Spotify"] iframe { aspect-ratio: auto; block-size: 10.5rem; }
+.church-home .media-dialog__foot a { color: #f2cc97; }
+.church-home .vinyl__mark span, .church-home .vinyl__cue a, .church-home .vinyl__cue span {
+  background: #102125e8;
+}
+.church-home .vinyl__sleeve::before { content: none; }
+.church-home .vinyl__sleeve img { object-fit: cover; object-position: center 37%; }
+.church-home .tape--dark { border-color: #e9ba7370; }
+.church-home .archive-item__copy .eyebrow {color: #dcb27e}
+@media (orientation: portrait) and (max-width: 42rem) {
+  .church-home .hero__image { object-position: 63% 45%; }
+  .church-home .hero__veil { background: linear-gradient(0deg,#050d11f2, #070d11a9 32%, transparent 66%); }
+}
