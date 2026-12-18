@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Play Studio Signal on the Church aka Priest site. Follow the four-beat count-in and tap in time with the studio metronome.">
+    <meta name="theme-color" content="#0e1517">
+    <title>Studio Signal | Church aka Priest</title>
+    <link rel="icon" href="./assets/favicon.png" type="image/png">
+    <link rel="preload" href="./assets/humane-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./studio-signal.css">
+    <script src="./assets/scroll-scenes.js" defer></script>
+    <script src="./studio-signal.js" defer></script>
+  </head>
+  <body data-scroll-progress>
+    <a class="skip-link" href="#play">Skip to the game</a>
+    <div class="page-progress" aria-hidden="true"></div>
+    <header class="studio-header shell">
+      <a class="studio-brand" href="./index.html" aria-label="Church aka Priest home">
+        <span class="studio-brand__mark" aria-hidden="true">CAP</span>
+        <span>Church aka Priest</span>
+      </a>
+      <a class="text-link" href="./index.html#studio">Back to the artist site</a>
+    </header>
+
+    <main class="studio-main shell">
+      <section class="studio-intro" aria-labelledby="studio-title" data-scroll-pass data-scroll-leave>
+        <picture class="studio-intro__photo" aria-hidden="true">
+          <img src="./assets/posters/after-the-signal.webp" alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="studio-intro__content" data-scroll-leave>
+          <p class="eyebrow">Rhythm game</p>
+          <h1 id="studio-title">Studio <span>Signal</span></h1>
+          <p class="studio-intro__copy">Follow the four-beat count-in. Then tap the pad or press <kbd>Space</kbd> as each beat lights up.</p>
+          <a class="stamp stamp--cream" href="#play">Go to the game</a>
+        </div>
+        <dl class="studio-meta" data-scroll-leave aria-label="Game settings">
+          <div><dt>Tempo</dt><dd>96 <span>BPM</span></dd></div>
+          <div><dt>Your take</dt><dd>4 <span>beats</span></dd></div>
+        </dl>
+      </section>
+
+      <div class="studio-board">
+        <section class="game" id="play" tabindex="-1" aria-labelledby="game-title" data-phase="ready" data-scroll-enter>
+          <div class="game__top" data-scroll-enter>
+            <div>
+              <h2 id="game-title">Ready for a take?</h2>
+              <p id="game-status" class="game__status" role="status" aria-live="polite" aria-atomic="true">Watch the beat lights or turn on the metronome.</p>
+            </div>
+            <button class="game__sound" id="sound-toggle" type="button" aria-pressed="false" hidden>
+              <span class="game__sound-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Metronome <span id="sound-state" aria-hidden="true">off</span></span>
+            </button>
+          </div>
+
+          <ol class="beat-grid" aria-label="Four beats" role="list">
+            <li class="beat"><span class="beat__number"><span class="visually-hidden">Beat </span>1</span><span class="beat__result">Ready</span></li>
+            <li class="beat"><span class="beat__number"><span class="visually-hidden">Beat </span>2</span><span class="beat__result">Ready</span></li>
+            <li class="beat"><span class="beat__number"><span class="visually-hidden">Beat </span>3</span><span class="beat__result">Ready</span></li>
+            <li class="beat"><span class="beat__number"><span class="visually-hidden">Beat </span>4</span><span class="beat__result">Ready</span></li>
+          </ol>
+
+          <div class="game__timing" aria-hidden="true">
+            <div class="game__meter"><span id="timer-progress"></span></div>
+            <span class="game__timer" id="timer-value">00:05</span>
+          </div>
+
+          <div class="game__bottom" data-scroll-enter>
+            <button class="stamp stamp--amber start-take" id="start-take" type="button" hidden>Start take</button>
+            <button class="stamp stamp--amber tap-pad" id="tap-pad" type="button" hidden>
+              <span>Tap beat</span><kbd aria-hidden="true">Space</kbd>
+            </button>
+            <dl class="game__score">
+              <dt>Take score</dt>
+              <dd><span id="score-value">0</span><span class="game__total"> / 400</span></dd>
+            </dl>
+          </div>
+          <noscript><p class="game__status">Enable JavaScript to play Studio Signal.</p></noscript>
+        </section>
+
+        <details class="game-guide" data-scroll-enter>
+          <summary>How scoring works</summary>
+          <p>Each beat is worth up to 100 points. Your tap can land a little early or late. The closer you get to the beat, the more points you earn.</p>
+        </details>
+        <figure class="studio-board__portrait" data-scroll-enter data-scroll-pass>
+          <img src="./assets/posters/one-knee.webp" alt="Promotional artwork featuring Church aka Priest" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </main>
+
+    <footer class="studio-footer shell" data-scroll-enter>
+      <a class="text-link" href="./index.html">Church aka Priest</a>
+      <a class="text-link" href="./index.html#listen">Listen to Church aka Priest</a>
+      <a class="text-link" href="./privacy.html">Privacy</a>
+    </footer>
+  </body>
+</html>
